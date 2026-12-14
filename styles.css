@@ -125,22 +125,124 @@ body.dark-mode main h1 {
     color: #f9fafb;
 }
 
+/* Professional Footer */
+.site-footer {
+    background: #f9fafb;
+    border-top: 1px solid #e5e7eb;
+    padding: 2.5rem 1.5rem 1.5rem;
+    text-align: center;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-name {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 0.5rem;
+}
+
+.footer-description {
+    font-size: 0.9rem;
+    color: #6b7280;
+    line-height: 1.8;
+    margin-bottom: 1.25rem;
+}
+
+.footer-socials {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.footer-socials a {
+    color: #4b5563;
+    font-size: 1.4rem;
+    text-decoration: none;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.footer-socials a:hover {
+    color: #667eea;
+    transform: translateY(-3px);
+}
+
+.footer-bottom {
+    border-top: 1px solid #e5e7eb;
+    padding-top: 1.25rem;
+    font-size: 0.8rem;
+    color: #6b7280;
+}
+
+/* Footer Dark Mode */
+body.dark-mode .site-footer {
+    background: #111827;
+    border-top-color: #374151;
+}
+
+body.dark-mode .footer-name {
+    color: #f9fafb;
+}
+
+body.dark-mode .footer-description {
+    color: #9ca3af;
+}
+
+body.dark-mode .footer-socials a {
+    color: #d1d5db;
+}
+
+body.dark-mode .footer-socials a:hover {
+    color: #818cf8;
+}
+
+body.dark-mode .footer-bottom {
+    border-top-color: #374151;
+    color: #9ca3af;
+}
+
 /* Mobile Styles */
 @media (max-width: 768px) {
     .nav-content {
         padding: 0 1rem;
     }
-    
+
     .nav-links {
         gap: 1rem;
         font-size: 0.9rem;
     }
-    
+
     .logo {
         font-size: 1.25rem;
     }
-    
+
     main h1 {
         font-size: 2rem;
+    }
+
+    .site-footer {
+        padding: 2rem 1rem 1.25rem;
+    }
+
+    .footer-name {
+        font-size: 1.15rem;
+    }
+
+    .footer-description {
+        font-size: 0.8rem;
+    }
+
+    .footer-socials {
+        gap: 1.25rem;
+    }
+
+    .footer-bottom {
+        font-size: 0.75rem;
     }
 }
