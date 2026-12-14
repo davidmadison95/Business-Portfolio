@@ -72,24 +72,33 @@
             z-index: -1;
         }
 
+        /* Homepage Main Content */
+        .home-main {
+            min-height: calc(100vh - 70px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
         /* Hero */
         .hero {
-            min-height: 100vh;
+            min-height: 0;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 2rem;
+            padding: 6rem 2rem 3rem;
             position: relative;
         }
 
         body.dark-mode .hero {
-            background: #1a202c;
+            background: transparent;
         }
 
         .hero-content {
             text-align: center;
+            width: 100%;
             max-width: 800px;
-            margin-top: -3rem;
+            margin-top: 0;
         }
 
         .name {
@@ -118,6 +127,7 @@
             border-right: 3px solid #667eea;
             white-space: nowrap;
             display: inline-block;
+            max-width: 100%;
             margin: 0 auto 2rem auto;
             animation: typing 3.5s steps(50, end),
                        blink-caret 0.75s step-end infinite;
@@ -159,6 +169,7 @@
             margin-bottom: 3rem;
         }
 
+        /* Homepage Buttons */
         .cta-buttons {
             display: flex;
             gap: 1.5rem;
@@ -213,9 +224,73 @@
             color: white;
         }
 
+        /* About Me Section */
+        .about-section {
+            width: 100%;
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 1.5rem 2rem 5rem;
+            text-align: center;
+        }
+
+        .about-content {
+            border-top: 1px solid #e5e7eb;
+            padding-top: 3rem;
+        }
+
+        .about-title {
+            font-size: 1.85rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+
+        .about-divider {
+            width: 50px;
+            height: 3px;
+            background: #667eea;
+            border-radius: 2px;
+            margin: 0 auto 1.75rem;
+        }
+
+        .about-text {
+            max-width: 750px;
+            margin: 0 auto;
+            font-size: 1.05rem;
+            line-height: 1.9;
+            color: #4b5563;
+        }
+
+        .about-text p {
+            margin-bottom: 1.25rem;
+        }
+
+        .about-text p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* About Me Dark Mode */
+        body.dark-mode .about-content {
+            border-top-color: #374151;
+        }
+
+        body.dark-mode .about-title {
+            color: #f9fafb;
+        }
+
+        body.dark-mode .about-text {
+            color: #d1d5db;
+        }
+
+        /* Mobile Styles */
         @media (max-width: 768px) {
+            .hero {
+                padding: 4rem 1.5rem 2.5rem;
+            }
+
             .hero-content {
-                margin-top: -2rem;
+                margin-top: 0;
             }
 
             .tagline {
@@ -240,20 +315,52 @@
 
             .cta-buttons {
                 flex-direction: column;
+                gap: 1rem;
             }
 
             .btn {
                 width: 100%;
                 justify-content: center;
             }
+
+            .about-section {
+                padding: 1rem 1.5rem 3rem;
+            }
+
+            .about-content {
+                padding-top: 2rem;
+            }
+
+            .about-title {
+                font-size: 1.5rem;
+            }
+
+            .about-text {
+                font-size: 0.95rem;
+                line-height: 1.8;
+            }
+        }
+
+        /* Reduced Motion Accessibility */
+        @media (prefers-reduced-motion: reduce) {
+            .tagline {
+                animation: none;
+                border-right: none;
+                white-space: normal;
+            }
+
+            .btn {
+                transition: none;
+            }
         }
     </style>
 </head>
 
-<body>
+<body class="home-page">
     <div class="page-transition"></div>
     <div class="simple-bg"></div>
 
+    <!-- Navigation -->
     <nav class="navbar">
         <div class="nav-content">
             <a href="index.html" class="logo">David Madison</a>
@@ -273,47 +380,93 @@
         </div>
     </nav>
 
-    <main class="hero">
-        <div class="hero-content">
+    <!-- Main Homepage Content -->
+    <main class="home-main">
 
-            <p class="tagline">
-                Transforming Data into Strategic Decisions.
-            </p>
+        <!-- Hero Section -->
+        <section class="hero">
 
-            <p class="subtitle">
-                Data &amp; Financial Analyst |
-                Ph.D. Student in Business Analytics |
-                M.S. Data Analytics (Finance) |
-                B.S. Information Technology |
-                U.S. Army Veteran
-            </p>
+            <div class="hero-content">
 
-            <div class="cta-buttons">
+                <p class="tagline">
+                    Transforming Data into Strategic Decisions.
+                </p>
 
-                <a href="https://www.linkedin.com/in/davidmadison95"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="btn btn-primary">
-                    <i class="fab fa-linkedin"></i> LinkedIn
-                </a>
+                <p class="subtitle">
+                    Data &amp; Financial Analyst |
+                    Ph.D. Student in Business Analytics |
+                    M.S. Data Analytics (Finance) |
+                    B.S. Information Technology |
+                    U.S. Army Veteran
+                </p>
 
-                <a href="https://github.com/davidmadison95"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="btn btn-secondary">
-                    <i class="fab fa-github"></i> GitHub
-                </a>
+                <div class="cta-buttons">
 
-                <a href="Resume - David Madison.pdf"
-                   download
-                   class="btn btn-secondary">
-                    <i class="fas fa-download"></i> Resume
-                </a>
+                    <a href="https://www.linkedin.com/in/davidmadison95"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="btn btn-primary">
+                        <i class="fab fa-linkedin"></i> LinkedIn
+                    </a>
+
+                    <a href="https://github.com/davidmadison95"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="btn btn-secondary">
+                        <i class="fab fa-github"></i> GitHub
+                    </a>
+
+                    <a href="Resume - David Madison.pdf"
+                       download
+                       class="btn btn-secondary">
+                        <i class="fas fa-download"></i> Resume
+                    </a>
+
+                </div>
 
             </div>
-        </div>
+
+        </section>
+
+        <!-- About Me Section -->
+        <section class="about-section" id="about">
+
+            <div class="about-content">
+
+                <h2 class="about-title">About Me</h2>
+
+                <div class="about-divider"></div>
+
+                <div class="about-text">
+
+                    <p>
+                        I am a data and financial analytics professional
+                        with experience in credit analysis, financial risk
+                        assessment, predictive modeling, and business
+                        intelligence. I leverage data and technology to
+                        solve complex business problems, identify
+                        opportunities, and support strategic decision-making.
+                    </p>
+
+                    <p>
+                        As a U.S. Army veteran with 10 years of service
+                        and a Ph.D. student in Business Analytics, I bring
+                        a combination of analytical expertise, disciplined
+                        leadership, and academic research. My doctoral
+                        research focuses on machine learning applications
+                        in financial risk modeling.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
     </main>
 
+    <!-- Theme Toggle, Page Transitions and Professional Footer -->
     <script src="script.js"></script>
+
 </body>
 </html>
