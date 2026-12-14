@@ -4,10 +4,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Experience - David Madison</title>
+
+    <!-- Browser Tab Title -->
+    <title>Professional Journey | David Madison</title>
+
+    <!-- SEO Metadata -->
+    <meta name="description" content="Explore David Madison's professional experience, academic qualifications, certifications, research background, and U.S. Army service. Ph.D. student in Business Analytics with an M.S. in Data Analytics and B.S. in Information Technology.">
+    <meta name="author" content="David Madison">
+    <meta name="robots" content="index, follow">
+
+    <!-- Social Sharing Metadata -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Professional Journey | David Madison">
+    <meta property="og:description" content="Discover David Madison's professional experience, education, financial industry credentials, academic research, leadership, and military service.">
+    <meta property="og:site_name" content="David Madison Portfolio">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+    <!-- Stylesheets and Libraries -->
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
     <style>
         /* Simple, clean experience styling */
         .experience-container {
@@ -15,7 +34,7 @@
             margin: 0 auto;
             padding: 2rem 1.5rem;
         }
-        
+
         .section-title {
             font-size: 1.75rem;
             color: #1f2937;
@@ -27,45 +46,45 @@
             align-items: center;
             gap: 0.75rem;
         }
-        
-        /* Dark mode support */
+
+        /* Dark Mode Support */
         body.dark-mode .section-title {
             color: #f9fafb;
         }
-        
+
         body.dark-mode .experience-item,
         body.dark-mode .education-item,
         body.dark-mode .cert-item,
         body.dark-mode .award-item {
             background: #2d3748;
         }
-        
+
         body.dark-mode .experience-item h3,
         body.dark-mode .education-item h3,
         body.dark-mode .cert-item h4,
         body.dark-mode .award-item h4 {
             color: #f9fafb;
         }
-        
+
         body.dark-mode .experience-item p,
         body.dark-mode .education-item p,
         body.dark-mode .experience-item li,
         body.dark-mode .education-item li {
             color: #d1d5db;
         }
-        
+
         body.dark-mode .meta {
             color: #9ca3af;
         }
-        
+
         .section-title:first-of-type {
             margin-top: 0;
         }
-        
+
         .section-title i {
             color: #667eea;
         }
-        
+
         .experience-item,
         .education-item,
         .cert-item,
@@ -77,14 +96,14 @@
             border-left: 4px solid #667eea;
             box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
         }
-        
+
         .experience-item h3,
         .education-item h3 {
             margin: 0 0 0.5rem 0;
             font-size: 1.4rem;
             color: #1f2937;
         }
-        
+
         .company,
         .school {
             color: #667eea;
@@ -93,7 +112,7 @@
             display: block;
             margin-bottom: 0.75rem;
         }
-        
+
         .meta {
             display: flex;
             gap: 1.5rem;
@@ -102,17 +121,17 @@
             margin-bottom: 1.5rem;
             flex-wrap: wrap;
         }
-        
+
         .meta span {
             display: flex;
             align-items: center;
             gap: 0.4rem;
         }
-        
+
         .meta i {
             color: #667eea;
         }
-        
+
         .experience-item ul,
         .education-item ul,
         .cert-item ul,
@@ -120,20 +139,20 @@
             margin: 0 0 1rem 0;
             padding-left: 1.25rem;
         }
-        
+
         .experience-item li {
             color: #4b5563;
             line-height: 1.7;
             margin-bottom: 0.5rem;
         }
-        
+
         .tags {
             display: flex;
             flex-wrap: wrap;
             gap: 0.5rem;
             margin-top: 1rem;
         }
-        
+
         .tag {
             padding: 0.4rem 0.85rem;
             background: #eff6ff;
@@ -142,7 +161,7 @@
             font-size: 0.85rem;
             font-weight: 500;
         }
-        
+
         .education-item .concentration {
             color: #6b7280;
             font-style: italic;
@@ -150,33 +169,33 @@
             display: block;
             margin-bottom: 0.75rem;
         }
-        
+
         .coursework-title {
             font-size: 1rem;
             font-weight: 600;
             color: #1f2937;
             margin: 1.5rem 0 0.75rem 0;
         }
-        
+
         .certs-grid,
         .awards-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 1.5rem;
         }
-        
+
         .cert-item,
         .award-item {
             padding: 2rem;
         }
-        
+
         .cert-item h4,
         .award-item h4 {
             margin: 0 0 0.5rem 0;
             font-size: 1.15rem;
             color: #1f2937;
         }
-        
+
         .cert-item p,
         .award-item p {
             color: #6b7280;
@@ -184,7 +203,7 @@
             line-height: 1.6;
             margin-bottom: 0.5rem;
         }
-        
+
         .cert-badge {
             display: inline-block;
             padding: 0.35rem 0.75rem;
@@ -195,18 +214,19 @@
             font-weight: 600;
             margin-top: 0.5rem;
         }
-        
+
         .award-item ul {
             margin-top: 0.75rem;
         }
-        
+
         .award-item li {
             color: #4b5563;
             font-size: 0.9rem;
             line-height: 1.6;
             margin-bottom: 0.35rem;
         }
-        
+
+        /* Mobile Styles */
         @media (max-width: 768px) {
             .experience-item,
             .education-item,
@@ -214,11 +234,11 @@
             .award-item {
                 padding: 1.5rem;
             }
-            
+
             .experience-container {
                 padding: 1rem;
             }
-            
+
             .certs-grid,
             .awards-grid {
                 grid-template-columns: 1fr;
@@ -226,366 +246,659 @@
         }
     </style>
 </head>
+
 <body>
     <div class="page-transition"></div>
     <div class="background-pattern"></div>
 
+    <!-- Navigation -->
     <nav class="navbar">
         <div class="nav-content">
             <a href="index.html" class="logo">David Madison</a>
+
             <div class="nav-links">
                 <a href="index.html">Home</a>
                 <a href="projects.html">Projects</a>
                 <a href="skills.html">Skills</a>
                 <a href="experience.html" class="active">Experience</a>
-                <button id="theme-toggle" class="theme-toggle">
+
+                <button id="theme-toggle"
+                        class="theme-toggle"
+                        aria-label="Toggle color theme">
                     <i class="fas fa-moon"></i>
                 </button>
             </div>
         </div>
     </nav>
 
+    <!-- Main Content -->
     <main class="container">
+
         <h1 class="title">Professional Journey</h1>
 
         <div class="experience-container">
+
             <!-- Professional Experience -->
             <h2 class="section-title">
-                <i class="fas fa-briefcase"></i> Professional Experience
+                <i class="fas fa-briefcase"></i>
+                Professional Experience
             </h2>
 
             <!-- ISS STOXX -->
             <div class="experience-item">
+
                 <h3>Junior Vote Execution Analyst</h3>
+
                 <span class="company">ISS STOXX</span>
+
                 <div class="meta">
-                    <span><i class="fas fa-map-marker-alt"></i> Norman, OK</span>
-                    <span><i class="fas fa-calendar"></i> December 2025 - August 2026</span>
+                    <span>
+                        <i class="fas fa-map-marker-alt"></i>
+                        Norman, OK
+                    </span>
+
+                    <span>
+                        <i class="fas fa-calendar"></i>
+                        December 2025 - August 2026
+                    </span>
                 </div>
+
                 <ul>
                     <li>Execute and validate 1,000-1,500+ institutional votes weekly across global markets, maintaining 99.7% accuracy and supporting timely governance decisions for international clients.</li>
+
                     <li>Audit and reconcile 500K+ governance and ballot data points each season, identifying discrepancies and maintaining compliance with regional regulations and client policies.</li>
+
                     <li>Collaborate with Operations, Data Quality, and Research teams to resolve complex voting discrepancies, reducing turnaround time by 18% through improved workflows and coordination.</li>
+
                     <li>Develop Excel and Power BI reports that track vote volumes, exceptions, and audit trails, improving operational visibility for cross-regional teams and leadership.</li>
+
                     <li>Automate recurring workflows using advanced Excel logic and Python, reducing manual effort and limiting processing errors during peak voting cycles.</li>
                 </ul>
+
                 <div class="tags">
                     <span class="tag">Excel &amp; Python</span>
                     <span class="tag">Power BI</span>
                     <span class="tag">Data Quality</span>
                     <span class="tag">Corporate Governance</span>
                 </div>
+
             </div>
 
             <!-- Research Assistant -->
             <div class="experience-item">
+
                 <h3>Research Assistant – Data-Driven Computational Design (AI &amp; Robotics)</h3>
+
                 <span class="company">University of Oklahoma</span>
+
                 <div class="meta">
-                    <span><i class="fas fa-map-marker-alt"></i> Norman, OK</span>
-                    <span><i class="fas fa-calendar"></i> May 2025 - Present</span>
+                    <span>
+                        <i class="fas fa-map-marker-alt"></i>
+                        Norman, OK
+                    </span>
+
+                    <span>
+                        <i class="fas fa-calendar"></i>
+                        May 2025 - Present
+                    </span>
                 </div>
+
                 <ul>
                     <li>Analyze 10,000+ data points from 3D-printing experiments using Python, Pandas, and NumPy to identify patterns affecting material performance.</li>
+
                     <li>Support the development and validation of machine learning models that achieve up to 87% accuracy in predicting material strength.</li>
+
                     <li>Design and automate ETL workflows that improve the efficiency, consistency, and reliability of experimental data preparation.</li>
+
                     <li>Build Power BI and Matplotlib reports that translate experimental findings into decision-ready insights for AI and robotics researchers.</li>
                 </ul>
+
                 <div class="tags">
                     <span class="tag">Python</span>
                     <span class="tag">Predictive Modeling</span>
                     <span class="tag">ETL Workflows</span>
                     <span class="tag">Power BI</span>
                 </div>
+
             </div>
 
             <!-- Student Services -->
             <div class="experience-item">
+
                 <h3>Senior Student Services Specialist | Supervisor</h3>
+
                 <span class="company">University of Oklahoma</span>
+
                 <div class="meta">
-                    <span><i class="fas fa-map-marker-alt"></i> Norman, OK</span>
-                    <span><i class="fas fa-calendar"></i> January 2023 - November 2025</span>
+                    <span>
+                        <i class="fas fa-map-marker-alt"></i>
+                        Norman, OK
+                    </span>
+
+                    <span>
+                        <i class="fas fa-calendar"></i>
+                        January 2023 - November 2025
+                    </span>
                 </div>
+
                 <ul>
                     <li>Maintained and analyzed student data to identify at-risk students, track degree progress, and improve communication strategies that promoted academic success.</li>
+
                     <li>Developed Excel and Power BI reports for faculty and leadership, helping guide student-resource allocation and operational decisions.</li>
                 </ul>
+
                 <div class="tags">
                     <span class="tag">Excel &amp; Power BI</span>
                     <span class="tag">Data Dashboards</span>
                     <span class="tag">Student Analytics</span>
                 </div>
+
             </div>
 
             <!-- Technical Operations Lead -->
             <div class="experience-item">
+
                 <h3>Technical Operations Lead | Supervisor</h3>
+
                 <span class="company">United States Army National Guard</span>
+
                 <div class="meta">
-                    <span><i class="fas fa-map-marker-alt"></i> Fort Sill, OK</span>
-                    <span><i class="fas fa-calendar"></i> May 2021 - May 2024</span>
+                    <span>
+                        <i class="fas fa-map-marker-alt"></i>
+                        Fort Sill, OK
+                    </span>
+
+                    <span>
+                        <i class="fas fa-calendar"></i>
+                        May 2021 - May 2024
+                    </span>
                 </div>
+
                 <ul>
                     <li>Supervised and trained a 10-soldier team in artillery operations, emphasizing risk management, precision, and process compliance in high-stakes environments.</li>
+
                     <li>Managed and maintained secure communication systems (COMSEC), verifying data accuracy and reliability across all transmissions.</li>
+
                     <li>Collected and analyzed readiness and performance data to produce detailed operational reports that improved efficiency and informed leadership decisions.</li>
+
                     <li>Developed and enforced standard operating procedures ensuring consistent data handling and technical system management.</li>
                 </ul>
+
                 <div class="tags">
                     <span class="tag">Data Analysis</span>
                     <span class="tag">Secure Systems</span>
                     <span class="tag">Operational Reporting</span>
                 </div>
+
             </div>
 
             <!-- HR Data Team Lead -->
             <div class="experience-item">
+
                 <h3>Human Resources Data Team Lead | Manager</h3>
+
                 <span class="company">United States Army</span>
+
                 <div class="meta">
-                    <span><i class="fas fa-map-marker-alt"></i> Fort Sill, OK</span>
-                    <span><i class="fas fa-calendar"></i> November 2018 - May 2021</span>
+                    <span>
+                        <i class="fas fa-map-marker-alt"></i>
+                        Fort Sill, OK
+                    </span>
+
+                    <span>
+                        <i class="fas fa-calendar"></i>
+                        November 2018 - May 2021
+                    </span>
                 </div>
+
                 <ul>
                     <li>Managed personnel records and data systems for 1,000+ service members, ensuring accuracy and compliance with military data standards and security protocols.</li>
+
                     <li>Implemented data validation processes and quality control measures, reducing record discrepancies by 25% and improving database integrity.</li>
+
                     <li>Coordinated with leadership to generate personnel analytics and workforce reports, supporting strategic decision-making for unit readiness.</li>
+
                     <li>Led a team of 5 HR specialists in daily data management operations, establishing best practices for data entry and verification.</li>
                 </ul>
+
                 <div class="tags">
                     <span class="tag">Database Management</span>
                     <span class="tag">Data Security</span>
                     <span class="tag">Quality Control</span>
                 </div>
+
             </div>
 
             <!-- Field Artillery -->
             <div class="experience-item">
+
                 <h3>Field Artillery Cannon Crewmember</h3>
+
                 <span class="company">United States Army</span>
+
                 <div class="meta">
-                    <span><i class="fas fa-map-marker-alt"></i> Killeen, TX (Fort Hood)</span>
-                    <span><i class="fas fa-calendar"></i> September 2014 - November 2018</span>
+                    <span>
+                        <i class="fas fa-map-marker-alt"></i>
+                        Killeen, TX (Fort Hood)
+                    </span>
+
+                    <span>
+                        <i class="fas fa-calendar"></i>
+                        September 2014 - November 2018
+                    </span>
                 </div>
+
                 <ul>
                     <li>Operated and maintained precision artillery systems across three international deployments (South Korea, Iraq, Poland/Germany), demonstrating adaptability in diverse operational environments.</li>
+
                     <li>Executed complex fire missions requiring mathematical calculations, coordinate systems, and real-time data processing to ensure accuracy and mission success.</li>
+
                     <li>Maintained detailed equipment logs and technical documentation, developing foundational skills in data recording and systematic process management.</li>
+
                     <li>Collaborated with multinational forces during joint operations, building cross-cultural communication skills and operational flexibility.</li>
                 </ul>
+
                 <div class="tags">
                     <span class="tag">International Operations</span>
                     <span class="tag">Technical Systems</span>
                     <span class="tag">Data Processing</span>
                 </div>
+
             </div>
 
             <!-- Education -->
             <h2 class="section-title">
-                <i class="fas fa-graduation-cap"></i> Education
+                <i class="fas fa-graduation-cap"></i>
+                Education
             </h2>
 
             <!-- Doctoral Degree -->
             <div class="education-item">
+
                 <h3>Doctor of Philosophy in Business Analytics</h3>
-                <span class="school">University of Oklahoma</span>
-                <span class="concentration">Research Focus: Machine Learning Applications in Financial Risk Modeling</span>
+
+                <span class="school">
+                    University of Oklahoma
+                </span>
+
+                <span class="concentration">
+                    Research Focus: Machine Learning Applications in Financial Risk Modeling
+                </span>
+
                 <div class="meta">
-                    <span><i class="fas fa-calendar"></i> In Progress</span>
+                    <span>
+                        <i class="fas fa-calendar"></i>
+                        In Progress
+                    </span>
                 </div>
+
             </div>
 
             <!-- Master's Degree -->
             <div class="education-item">
+
                 <h3>Master of Science in Data Analytics</h3>
-                <span class="concentration">Concentration: Finance</span>
-                <span class="school">Southern New Hampshire University</span>
+
+                <span class="concentration">
+                    Concentration: Finance
+                </span>
+
+                <span class="school">
+                    Southern New Hampshire University
+                </span>
+
                 <div class="meta">
-                    <span><i class="fas fa-calendar"></i> Conferred May 2026</span>
+                    <span>
+                        <i class="fas fa-calendar"></i>
+                        Conferred May 2026
+                    </span>
                 </div>
+
             </div>
 
             <!-- Bachelor's Degree -->
             <div class="education-item">
+
                 <h3>Bachelor of Science in Information Technology</h3>
-                <span class="concentration">Concentration: Full-Stack Programming</span>
-                <span class="school">American Military University</span>
+
+                <span class="concentration">
+                    Concentration: Full-Stack Programming
+                </span>
+
+                <span class="school">
+                    American Military University
+                </span>
+
                 <div class="meta">
-                    <span><i class="fas fa-calendar"></i> Conferred May 2025</span>
-                    <span><i class="fas fa-star"></i> GPA: 3.85 | Magna Cum Laude</span>
+                    <span>
+                        <i class="fas fa-calendar"></i>
+                        Conferred May 2025
+                    </span>
+
+                    <span>
+                        <i class="fas fa-star"></i>
+                        GPA: 3.85 | Magna Cum Laude
+                    </span>
                 </div>
-                <h4 class="coursework-title">Relevant Coursework</h4>
+
+                <h4 class="coursework-title">
+                    Relevant Coursework
+                </h4>
+
                 <div class="tags">
                     <span class="tag">Intermediate Python Programming</span>
                     <span class="tag">Web Development Using JavaScript</span>
                     <span class="tag">MongoDB and Python</span>
                 </div>
+
             </div>
 
-            <!-- Certifications -->
+            <!-- Professional Certifications -->
             <h2 class="section-title">
-                <i class="fas fa-certificate"></i> Professional Certifications
+                <i class="fas fa-certificate"></i>
+                Professional Certifications
             </h2>
 
             <div class="certs-grid">
+
+                <!-- Certification 1 -->
                 <div class="cert-item">
+
                     <h4>Applied Data Science with Python - Level 2</h4>
-                    <p>Comprehensive data analysis and visualization using Python libraries</p>
-                    <span class="cert-badge">Completed 2025</span>
+
+                    <p>
+                        Comprehensive data analysis and visualization using Python libraries
+                    </p>
+
+                    <span class="cert-badge">
+                        Completed 2025
+                    </span>
+
                 </div>
 
+                <!-- Certification 2 -->
                 <div class="cert-item">
+
                     <h4>IBM Artificial Intelligence Practitioner</h4>
-                    <p>Industry-recognized AI practitioner certification from IBM</p>
-                    <span class="cert-badge">Completed 2025</span>
+
+                    <p>
+                        Industry-recognized AI practitioner certification from IBM
+                    </p>
+
+                    <span class="cert-badge">
+                        Completed 2025
+                    </span>
+
                 </div>
 
+                <!-- Certification 3 -->
                 <div class="cert-item">
+
                     <h4>Building AI Solutions Using Advanced Algorithms</h4>
-                    <p>Advanced certification in AI algorithm development and implementation</p>
-                    <span class="cert-badge">Completed 2025</span>
+
+                    <p>
+                        Advanced certification in AI algorithm development and implementation
+                    </p>
+
+                    <span class="cert-badge">
+                        Completed 2025
+                    </span>
+
                 </div>
 
+                <!-- Certification 4 -->
                 <div class="cert-item">
+
                     <h4>Generative AI in Action</h4>
-                    <p>Practical application of generative AI technologies and frameworks</p>
-                    <span class="cert-badge">Completed 2025</span>
+
+                    <p>
+                        Practical application of generative AI technologies and frameworks
+                    </p>
+
+                    <span class="cert-badge">
+                        Completed 2025
+                    </span>
+
                 </div>
 
+                <!-- Certification 5 -->
                 <div class="cert-item">
+
                     <h4>Vibe Coding 101 with Replit</h4>
-                    <p>DeepLearning.AI - Modern coding practices and AI-assisted development</p>
-                    <span class="cert-badge">Completed 2025</span>
+
+                    <p>
+                        DeepLearning.AI - Modern coding practices and AI-assisted development
+                    </p>
+
+                    <span class="cert-badge">
+                        Completed 2025
+                    </span>
+
                 </div>
 
+                <!-- Certification 6 -->
                 <div class="cert-item">
+
                     <h4>PGIM Public and Private Credit Job Simulation</h4>
+
                     <p>Forage</p>
-                    <span class="cert-badge">Completed 2026</span>
+
+                    <span class="cert-badge">
+                        Completed 2026
+                    </span>
+
                 </div>
 
+                <!-- Certification 7 -->
                 <div class="cert-item">
+
                     <h4>Standard Chartered Banking and Coverage Job Simulation</h4>
+
                     <p>Forage</p>
-                    <span class="cert-badge">Completed 2026</span>
+
+                    <span class="cert-badge">
+                        Completed 2026
+                    </span>
+
                 </div>
 
+                <!-- Certification 8 -->
                 <div class="cert-item">
+
                     <h4>Microsoft Certified: Power BI Data Analyst Associate (PL-300)</h4>
+
                     <p>Microsoft</p>
-                    <span class="cert-badge">2025</span>
+
+                    <span class="cert-badge">
+                        2025
+                    </span>
+
                 </div>
 
+                <!-- Certification 9 -->
                 <div class="cert-item">
+
                     <h4>Microsoft Certified: Azure Data Fundamentals (DP-900)</h4>
+
                     <p>Microsoft</p>
-                    <span class="cert-badge">2025</span>
+
+                    <span class="cert-badge">
+                        2025
+                    </span>
+
                 </div>
 
+                <!-- Certification 10 -->
                 <div class="cert-item">
+
                     <h4>Google Advanced Data Analytics Professional Certificate</h4>
+
                     <p>Google/Coursera</p>
-                    <span class="cert-badge">2025</span>
+
+                    <span class="cert-badge">
+                        2025
+                    </span>
+
                 </div>
 
+                <!-- Certification 11 -->
                 <div class="cert-item">
+
                     <h4>Securities Industry Essentials (SIE) Exam Passed</h4>
+
                     <p>FINRA</p>
-                    <span class="cert-badge">2025</span>
+
+                    <span class="cert-badge">
+                        2025
+                    </span>
+
                 </div>
+
             </div>
 
             <!-- Leadership & Awards -->
             <h2 class="section-title">
-                <i class="fas fa-trophy"></i> Leadership & Awards
+                <i class="fas fa-trophy"></i>
+                Leadership &amp; Awards
             </h2>
 
             <div class="awards-grid">
+
+                <!-- Outstanding Student Award -->
                 <div class="award-item">
+
                     <h4>Outstanding Student Award</h4>
-                    <p>Outstanding Student Award in Information Technology - Recognized for academic excellence and contributions to the field</p>
+
+                    <p>
+                        Outstanding Student Award in Information Technology - Recognized for academic excellence and contributions to the field
+                    </p>
+
                 </div>
 
+                <!-- Academic Honors -->
                 <div class="award-item">
+
                     <h4>Academic Honors</h4>
+
                     <ul>
                         <li>President's List (4.0 GPA, 6 terms)</li>
                         <li>Dean's List (GPA 3.5–3.99, 2 terms)</li>
                     </ul>
+
                 </div>
 
+                <!-- Presidential Appointment -->
                 <div class="award-item">
+
                     <h4>Presidential Appointment</h4>
-                    <p>OU Committees: Fitness & Recreation, Student Conduct Hearing Panel, Staff Senate Community Outreach, and Merit Awards</p>
+
+                    <p>
+                        OU Committees: Fitness &amp; Recreation, Student Conduct Hearing Panel, Staff Senate Community Outreach, and Merit Awards
+                    </p>
+
                 </div>
 
+                <!-- Leadership Positions -->
                 <div class="award-item">
+
                     <h4>Leadership Positions</h4>
+
                     <ul>
                         <li>Strategus, Kappa Alpha Psi Fraternity, Inc. (2023–Present)</li>
+
                         <li>Vice President, Research and Scholarship Team (2025–Present)</li>
                     </ul>
+
                 </div>
 
+                <!-- Professional Memberships -->
                 <div class="award-item">
+
                     <h4>Professional Memberships</h4>
+
                     <ul>
                         <li>Member, National Society of Black Engineers (NSBE)</li>
+
                         <li>Member, Technology Professionals Group (TPG)</li>
                     </ul>
+
                 </div>
 
+                <!-- Military Training & Qualifications -->
                 <div class="award-item">
-                    <h4>Military Training & Qualifications</h4>
+
+                    <h4>Military Training &amp; Qualifications</h4>
+
                     <ul>
                         <li>Expert Soldier Badge</li>
                         <li>Air Assault Badge</li>
                         <li>Pathfinder Badge</li>
                     </ul>
+
                 </div>
 
+                <!-- Deployment & Service Awards -->
                 <div class="award-item">
-                    <h4>Deployment & Service Awards</h4>
+
+                    <h4>Deployment &amp; Service Awards</h4>
+
                     <ul>
                         <li>Korea Defense Service Medal</li>
                         <li>Global War on Terrorism Service Medal</li>
                         <li>NATO Medal</li>
                         <li>National Defense Service Medal</li>
                     </ul>
+
                 </div>
 
+                <!-- Excellence & Achievement -->
                 <div class="award-item">
-                    <h4>Excellence & Achievement</h4>
+
+                    <h4>Excellence &amp; Achievement</h4>
+
                     <ul>
                         <li>Army Commendation Medal (ARCOM)</li>
                         <li>Army Achievement Medal (8x)</li>
                         <li>Good Conduct Medal (3x)</li>
                         <li>Army Service Ribbon</li>
                     </ul>
+
                 </div>
 
+                <!-- Professional Military Development -->
                 <div class="award-item">
+
                     <h4>Professional Military Development</h4>
+
                     <ul>
                         <li>Advanced Leader Course (ALC)</li>
                         <li>Combat Life Saver Certified</li>
                         <li>Basic Leader Course</li>
                         <li>Armorer Certification</li>
                     </ul>
+
                 </div>
 
+                <!-- Service Ribbons -->
                 <div class="award-item">
+
                     <h4>Service Ribbons</h4>
+
                     <ul>
                         <li>Army Professional Development Ribbon</li>
                         <li>Overseas Service Ribbon</li>
                     </ul>
+
                 </div>
+
             </div>
+
         </div>
+
     </main>
 
+    <!-- Theme Toggle, Page Transitions and Professional Footer -->
     <script src="script.js"></script>
+
 </body>
 </html>
