@@ -4,55 +4,74 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>David Madison - Portfolio</title>
+
+    <!-- Browser Tab Title -->
+    <title>David Madison | Data &amp; Financial Analytics</title>
+
+    <!-- SEO Metadata -->
+    <meta name="description" content="David Madison is a data and financial analytics professional focused on credit risk, predictive modeling, machine learning, financial analysis, and strategic decision-making.">
+    <meta name="author" content="David Madison">
+    <meta name="robots" content="index, follow">
+
+    <!-- Social Sharing Metadata -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="David Madison | Data &amp; Financial Analytics">
+    <meta property="og:description" content="Explore David Madison's professional portfolio featuring financial analytics, credit risk modeling, machine learning, technical skills, and professional experience.">
+    <meta property="og:site_name" content="David Madison Portfolio">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+    <!-- Stylesheets and Libraries -->
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
-        
+
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
             background: white;
             overflow-x: hidden;
         }
-        
-        /* Dark mode support */
+
+        /* Dark Mode */
         body.dark-mode {
             background: #1a202c;
         }
-        
+
         body.dark-mode .simple-bg {
-            background: 
+            background:
                 radial-gradient(circle at 20% 50%, rgba(102, 126, 234, 0.1) 0%, transparent 50%),
                 radial-gradient(circle at 80% 50%, rgba(118, 75, 162, 0.1) 0%, transparent 50%);
         }
-        
+
         body.dark-mode .tagline {
             color: #f9fafb;
         }
-        
+
         body.dark-mode .subtitle {
             color: #d1d5db;
         }
-        
-        /* Simple subtle background */
+
+        /* Background */
         .simple-bg {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            background: 
+            background:
                 radial-gradient(circle at 20% 50%, rgba(102, 126, 234, 0.05) 0%, transparent 50%),
                 radial-gradient(circle at 80% 50%, rgba(118, 75, 162, 0.05) 0%, transparent 50%);
             z-index: -1;
         }
-        
+
         /* Hero */
         .hero {
             min-height: 100vh;
@@ -62,17 +81,17 @@
             padding: 2rem;
             position: relative;
         }
-        
+
         body.dark-mode .hero {
             background: #1a202c;
         }
-        
+
         .hero-content {
             text-align: center;
             max-width: 800px;
             margin-top: -3rem;
         }
-        
+
         .name {
             font-size: 2.5rem;
             font-weight: 700;
@@ -80,7 +99,7 @@
             margin-bottom: 1rem;
             letter-spacing: -0.02em;
         }
-        
+
         .title {
             font-size: 4.5rem;
             font-weight: 800;
@@ -89,21 +108,21 @@
             letter-spacing: -0.03em;
             line-height: 1.1;
         }
-        
+
         .tagline {
             font-size: 2.25rem;
             color: #1f2937;
             font-weight: 700;
             line-height: 1.8;
-            margin-bottom: 2rem;
             overflow: hidden;
             border-right: 3px solid #667eea;
             white-space: nowrap;
             display: inline-block;
             margin: 0 auto 2rem auto;
-            animation: typing 3.5s steps(50, end), blink-caret 0.75s step-end infinite;
+            animation: typing 3.5s steps(50, end),
+                       blink-caret 0.75s step-end infinite;
         }
-        
+
         @keyframes typing {
             from {
                 width: 0;
@@ -112,7 +131,7 @@
                 width: 100%;
             }
         }
-        
+
         @keyframes blink-caret {
             from, to {
                 border-color: transparent;
@@ -121,7 +140,7 @@
                 border-color: #667eea;
             }
         }
-        
+
         @keyframes fadeInUp {
             from {
                 opacity: 0;
@@ -132,21 +151,21 @@
                 transform: translateY(0);
             }
         }
-        
+
         .subtitle {
             font-size: 1.05rem;
             color: #6b7280;
             line-height: 1.8;
             margin-bottom: 3rem;
         }
-        
+
         .cta-buttons {
             display: flex;
             gap: 1.5rem;
             justify-content: center;
             flex-wrap: wrap;
         }
-        
+
         .btn {
             padding: 1rem 2.5rem;
             border-radius: 8px;
@@ -158,47 +177,47 @@
             gap: 0.6rem;
             font-size: 1rem;
         }
-        
+
         .btn-primary {
             background: #667eea;
             color: white;
             border: 2px solid #667eea;
         }
-        
+
         .btn-primary:hover {
             background: #5568d3;
             border-color: #5568d3;
             transform: translateY(-2px);
         }
-        
+
         .btn-secondary {
             background: white;
             color: #374151;
             border: 2px solid #e5e7eb;
         }
-        
+
         body.dark-mode .btn-secondary {
             background: #2d3748;
             color: #d1d5db;
             border-color: #4a5568;
         }
-        
+
         .btn-secondary:hover {
             border-color: #667eea;
             color: #667eea;
             transform: translateY(-2px);
         }
-        
+
         body.dark-mode .btn-secondary:hover {
             background: #667eea;
             color: white;
         }
-        
+
         @media (max-width: 768px) {
             .hero-content {
                 margin-top: -2rem;
             }
-            
+
             .tagline {
                 font-size: 1.65rem;
                 white-space: normal;
@@ -206,23 +225,23 @@
                 animation: none;
                 display: block;
             }
-            
+
             .name {
                 font-size: 1.75rem;
             }
-            
+
             .title {
                 font-size: 2.5rem;
             }
-            
+
             .subtitle {
                 font-size: 0.95rem;
             }
-            
+
             .cta-buttons {
                 flex-direction: column;
             }
-            
+
             .btn {
                 width: 100%;
                 justify-content: center;
@@ -230,45 +249,71 @@
         }
     </style>
 </head>
+
 <body>
     <div class="page-transition"></div>
-    
-    <!-- Simple Background -->
     <div class="simple-bg"></div>
-    
+
     <nav class="navbar">
         <div class="nav-content">
             <a href="index.html" class="logo">David Madison</a>
+
             <div class="nav-links">
                 <a href="index.html" class="active">Home</a>
                 <a href="projects.html">Projects</a>
                 <a href="skills.html">Skills</a>
                 <a href="experience.html">Experience</a>
-                <button id="theme-toggle" class="theme-toggle">
+
+                <button id="theme-toggle"
+                        class="theme-toggle"
+                        aria-label="Toggle color theme">
                     <i class="fas fa-moon"></i>
                 </button>
             </div>
         </div>
     </nav>
-    
+
     <main class="hero">
         <div class="hero-content">
-            <p class="tagline">Transforming Data into Strategic Decisions.</p>
-            <p class="subtitle">Data &amp; Financial Analyst | Ph.D. Student in Business Analytics | M.S. Data Analytics (Finance) | B.S. Information Technology | U.S. Army Veteran</p>
+
+            <p class="tagline">
+                Transforming Data into Strategic Decisions.
+            </p>
+
+            <p class="subtitle">
+                Data &amp; Financial Analyst |
+                Ph.D. Student in Business Analytics |
+                M.S. Data Analytics (Finance) |
+                B.S. Information Technology |
+                U.S. Army Veteran
+            </p>
+
             <div class="cta-buttons">
-                <a href="https://www.linkedin.com/in/davidmadison95" target="_blank" class="btn btn-primary">
+
+                <a href="https://www.linkedin.com/in/davidmadison95"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="btn btn-primary">
                     <i class="fab fa-linkedin"></i> LinkedIn
                 </a>
-                <a href="https://github.com/davidmadison95" target="_blank" class="btn btn-secondary">
+
+                <a href="https://github.com/davidmadison95"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="btn btn-secondary">
                     <i class="fab fa-github"></i> GitHub
                 </a>
-                <a href="Resume - David Madison.pdf" download class="btn btn-secondary">
+
+                <a href="Resume - David Madison.pdf"
+                   download
+                   class="btn btn-secondary">
                     <i class="fas fa-download"></i> Resume
                 </a>
+
             </div>
         </div>
     </main>
-    
+
     <script src="script.js"></script>
 </body>
 </html>
