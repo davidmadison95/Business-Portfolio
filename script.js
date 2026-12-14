@@ -44,8 +44,43 @@ function addProfessionalFooter() {
         return;
     }
 
+    // Automatically update copyright year
     const currentYear = new Date().getFullYear();
 
+    // Identify the homepage
+    const isHomePage = document.body.classList.contains('home-page');
+
+    // Display social links only on secondary pages
+    const socialLinks = isHomePage ? '' : `
+        <div class="footer-socials">
+
+            <a href="https://www.linkedin.com/in/davidmadison95"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="LinkedIn"
+               title="LinkedIn">
+                <i class="fab fa-linkedin"></i>
+            </a>
+
+            <a href="https://github.com/davidmadison95"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="GitHub"
+               title="GitHub">
+                <i class="fab fa-github"></i>
+            </a>
+
+            <a href="Resume - David Madison.pdf"
+               download
+               aria-label="Download Resume"
+               title="Download Resume">
+                <i class="fas fa-file-download"></i>
+            </a>
+
+        </div>
+    `;
+
+    // Create footer
     const footer = document.createElement('footer');
     footer.className = 'site-footer';
 
@@ -60,32 +95,7 @@ function addProfessionalFooter() {
                 Data Analytics | Finance | Machine Learning
             </p>
 
-            <div class="footer-socials">
-
-                <a href="https://www.linkedin.com/in/davidmadison95"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   aria-label="LinkedIn"
-                   title="LinkedIn">
-                    <i class="fab fa-linkedin"></i>
-                </a>
-
-                <a href="https://github.com/davidmadison95"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   aria-label="GitHub"
-                   title="GitHub">
-                    <i class="fab fa-github"></i>
-                </a>
-
-                <a href="Resume - David Madison.pdf"
-                   download
-                   aria-label="Download Resume"
-                   title="Download Resume">
-                    <i class="fas fa-file-download"></i>
-                </a>
-
-            </div>
+            ${socialLinks}
 
             <div class="footer-bottom">
                 &copy; ${currentYear} David Madison.
